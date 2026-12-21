@@ -1,0 +1,27 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.nupkg
+
+# IDE
+.vs/
+.idea/
+*.DotSettings.user
+
+# Runtime / local
+core/
+runtime/
+*.log
+logs/
+local/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
