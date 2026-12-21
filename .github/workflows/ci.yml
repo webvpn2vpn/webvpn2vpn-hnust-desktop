@@ -57,6 +57,7 @@ jobs:
         shell: pwsh
         run: |
           dotnet publish src/WebVpnHome.Desktop/WebVpnHome.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained -o ./publish
+          New-Item -ItemType Directory -Force ./publish/core | Out-Null
           Copy-Item -Recurse -Force ./core/* ./publish/core/
           Compress-Archive -Path ./publish/* -DestinationPath ./WebVPNHome_Desktop_${{ matrix.rid }}.zip
       - name: Upload artifact
