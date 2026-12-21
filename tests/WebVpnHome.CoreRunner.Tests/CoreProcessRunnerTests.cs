@@ -131,7 +131,7 @@ public sealed class CoreProcessRunnerTests
             OnStarted = process =>
             {
                 process.WriteOutput("starting service");
-                process.WriteError("Cookie: wengine_vpn_ticketwebvpn_hnust_edu_cn=COOKIESECRET999");
+                process.WriteError("Cookie: wengine_vpn_ticket_example_edu_cn=COOKIESECRET999");
                 process.WriteError($"password={password} {rsaValue}");
                 process.WriteError($"raw ticket={ticket}");
                 process.Exit(7);
@@ -163,7 +163,7 @@ public sealed class CoreProcessRunnerTests
         Assert.DoesNotContain("__RSA__", allText);
         Assert.DoesNotContain("ENCRYPTEDBLOB9876543210", allText);
         Assert.DoesNotContain("COOKIESECRET999", allText);
-        Assert.DoesNotContain("wengine_vpn_ticketwebvpn_hnust_edu_cn=COOKIESECRET999", allText);
+        Assert.DoesNotContain("wengine_vpn_ticket_example_edu_cn=COOKIESECRET999", allText);
         Assert.Contains("退出码 7", ReadAllLogs(logDir));
         Assert.Contains("starting service", runner.RecentLog);
         Assert.NotEmpty(failed);
@@ -194,7 +194,7 @@ public sealed class CoreProcessRunnerTests
         var fake = launcher.LastProcess;
         for (var i = 0; i < 80; i++)
         {
-            fake.WriteOutput($"line-{i:D3} Cookie: wengine_vpn_ticketwebvpn_hnust_edu_cn=SECRETCOOKIE{i} __RSA__SECRETRSA{i} REGISTERED-SECRET-TOKEN");
+            fake.WriteOutput($"line-{i:D3} Cookie: wengine_vpn_ticket_example_edu_cn=SECRETCOOKIE{i} __RSA__SECRETRSA{i} REGISTERED-SECRET-TOKEN");
         }
 
         fake.WriteOutput("LAST-MARKER");
@@ -268,8 +268,8 @@ public sealed class CoreProcessRunnerTests
         sanitizer.RegisterSecret("CONCRETE-SECRET-42");
         var raw = string.Join(
             "\n",
-            "Cookie: wengine_vpn_ticketwebvpn_hnust_edu_cn=TICKET123",
-            "wengine_vpn_ticketwebvpn_hnust_edu_cn=TICKET456",
+            "Cookie: wengine_vpn_ticket_example_edu_cn=TICKET123",
+            "wengine_vpn_ticket_example_edu_cn=TICKET456",
             "password=MyPass! word __RSA__ABCDEF0123456789",
             "\"Cookie\": \"foo=bar\"",
             "token=CONCRETE-SECRET-42",

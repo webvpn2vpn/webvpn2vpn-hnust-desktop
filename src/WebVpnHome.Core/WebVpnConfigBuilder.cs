@@ -96,7 +96,7 @@ public static class WebVpnConfigBuilder
         }
 
         var wsPath = $"/ws-{normalizedNode.Port}/{WebVpnHostToken.Compute(normalizedNode.Host)}{normalizedNode.Path}";
-        var cookie = $"{WebVpnConstants.TicketCookieName}={ticket}";
+        var cookie = $"{WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost)}={ticket}";
 
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions

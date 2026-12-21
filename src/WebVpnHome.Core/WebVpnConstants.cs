@@ -9,8 +9,9 @@ public static class WebVpnConstants
     /// <summary>Fixed portal origin used for all login and probe requests.</summary>
     public const string PortalOrigin = "https://" + PortalHost;
 
-    /// <summary>Fixed WebVPN session ticket cookie name.</summary>
-    public const string TicketCookieName = "wengine_vpn_ticketwebvpn_hnust_edu_cn";
+    /// <summary>Derives the wengine ticket cookie name from the portal host (prefix + dots->underscores).</summary>
+    public static string TicketCookieName(string portalHost) =>
+        "wengine_vpn_ticket" + portalHost.Trim().ToLowerInvariant().Replace('.', '_');
 
     /// <summary>Default local mixed proxy port (same as v2rayN default).</summary>
     public const int DefaultLocalProxyPort = 10808;

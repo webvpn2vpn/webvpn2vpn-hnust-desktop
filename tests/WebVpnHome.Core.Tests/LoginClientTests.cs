@@ -119,7 +119,7 @@ public class LoginClientTests
                 {
                     resp.Headers.TryAddWithoutValidation(
                         "Set-Cookie",
-                        $"{WebVpnConstants.TicketCookieName}={Ticket}; Path=/; HttpOnly");
+                        $"{WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost)}={Ticket}; Path=/; HttpOnly");
                 }
 
                 return resp;
@@ -132,7 +132,7 @@ public class LoginClientTests
                 {
                     resp.Headers.TryAddWithoutValidation(
                         "Set-Cookie",
-                        $"{WebVpnConstants.TicketCookieName}={Ticket}; Path=/; HttpOnly");
+                        $"{WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost)}={Ticket}; Path=/; HttpOnly");
                 }
 
                 return resp;

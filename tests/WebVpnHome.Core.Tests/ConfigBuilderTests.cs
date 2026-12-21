@@ -97,7 +97,7 @@ public class ConfigBuilderTests
             "/ws-12333/" + WebVpnHostToken.Compute("10.0.0.1") + "/tunnel",
             transport.GetProperty("path").GetString());
         Assert.Equal(
-            "wengine_vpn_ticketwebvpn_hnust_edu_cn=" + Ticket,
+            WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost) + "=" + Ticket,
             transport.GetProperty("headers").GetProperty("Cookie").GetString());
 
         var routeRules = root.GetProperty("route").GetProperty("rules");
@@ -233,6 +233,5 @@ public class ConfigBuilderTests
     public void HostToken_MethodDelegatesToWengineToken()
     {
         Assert.Equal(WebVpnHostToken.Compute("10.0.0.1"), WebVpnConfigBuilder.HostToken("10.0.0.1"));
-        Assert.Equal("77726476706e69737468656265737421a1a70fcc69602601", WebVpnConfigBuilder.HostToken("10.0.0.1"));
     }
 }

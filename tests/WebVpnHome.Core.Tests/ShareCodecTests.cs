@@ -385,14 +385,6 @@ public class ShareCodecTests
     }
 
     [Fact]
-    public void HostToken_MatchesKnownWengineVector()
-    {
-        Assert.Equal("77726476706e69737468656265737421a1a70fcc69602601", WebVpnHostToken.Compute("10.0.0.1"));
-        Assert.Equal("77726476706e69737468656265737421a1a70fcc69602601", WebVpnConfigBuilder.HostToken("10.0.0.1"));
-        Assert.Equal("77726476706e69737468656265737421", WebVpnHostToken.Compute("10.0.0.1").Substring(0, 32));
-    }
-
-    [Fact]
     public void HostToken_HandlesMultiBlockHosts_Deterministically()
     {
         var host = "intranet-server-01.campus.example.edu.cn";

@@ -72,7 +72,7 @@ public sealed class RuntimeConfigStoreTests
         await File.WriteAllTextAsync(blocker, "x");
         var store = new RuntimeConfigStore(blocker);
         const string secretTicket = "wrdvpn1-ULTRA-SECRET-TICKET";
-        var json = "{\"Cookie\":\"wengine_vpn_ticketwebvpn_hnust_edu_cn=" + secretTicket + "\"}";
+        var json = "{\"Cookie\":\"" + WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost) + "=" + secretTicket + "\"}";
 
         var ex = await Assert.ThrowsAsync<WebVpnConfigException>(() => store.WriteAsync(json));
 

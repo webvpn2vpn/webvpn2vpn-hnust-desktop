@@ -215,7 +215,7 @@ public sealed class WebVpnLoginClient
             var nextUrl = ResolveUrl(portal, loginResponse.Location ?? "");
             await SendAsync(client, jar, HttpMethod.Get, nextUrl, null, followRedirects: true, ct).ConfigureAwait(false);
 
-            var ticket = jar.GetValue(WebVpnConstants.TicketCookieName);
+            var ticket = jar.GetValue(WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost));
             if (string.IsNullOrEmpty(ticket))
             {
                 throw new WebVpnLoginException("登录成功但未取得 WebVPN 会话票据");

@@ -20,7 +20,7 @@ public class SessionProbeTests
         Assert.Equal(HttpMethod.Get, request.Method);
         Assert.Equal("https://webvpn.hnust.edu.cn/user/info", request.Uri.ToString());
         Assert.Equal(
-            "wengine_vpn_ticketwebvpn_hnust_edu_cn=" + Ticket,
+            WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost) + "=" + Ticket,
             request.CookieHeader ?? "");
         Assert.Equal(HttpVersion.Version11, request.Version);
         Assert.Contains("Chrome", request.UserAgent ?? "");

@@ -50,7 +50,7 @@ public sealed class WebVpnSessionProbe
         request.Version = HttpVersion.Version11;
         request.VersionPolicy = HttpVersionPolicy.RequestVersionExact;
         request.Headers.TryAddWithoutValidation("User-Agent", WebVpnLoginClient.UserAgent);
-        request.Headers.TryAddWithoutValidation("Cookie", $"{WebVpnConstants.TicketCookieName}={ticket}");
+        request.Headers.TryAddWithoutValidation("Cookie", $"{WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost)}={ticket}");
 
         try
         {

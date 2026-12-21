@@ -138,7 +138,7 @@ public sealed class ForwardingCoordinatorTests
         var json = await File.ReadAllTextAsync(f.Store.ConfigPath);
         Assert.Contains("\"type\": \"mixed\"", json);
         Assert.Contains("\"listen_port\": 10808", json);
-        Assert.Contains("wengine_vpn_ticketwebvpn_hnust_edu_cn=" + TestData.Ticket, json);
+        Assert.Contains(WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost) + "=" + TestData.Ticket, json);
         Assert.False(f.Coordinator.LocalProxyDisabledByEnvironment);
         Assert.Null(f.Coordinator.ProxyDisabledReason);
         Assert.True(f.Coordinator.IsRunning);
@@ -165,7 +165,7 @@ public sealed class ForwardingCoordinatorTests
         Assert.Contains("仅保留端口映射", f.Coordinator.ProxyDisabledReason);
 
         var process = f.Launcher.LastProcess;
-        process.WriteOutput($"Cookie: wengine_vpn_ticketwebvpn_hnust_edu_cn={TestData.Ticket} raw={TestData.Ticket}");
+        process.WriteOutput($"Cookie: {WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost)}={TestData.Ticket} raw={TestData.Ticket}");
         await TestWait.UntilAsync(() => f.Runner.RecentLog.Contains("[REDACTED]", StringComparison.Ordinal));
         Assert.Contains("[REDACTED]", f.Runner.RecentLog);
         Assert.DoesNotContain(TestData.Ticket, f.Runner.RecentLog);
@@ -353,7 +353,7 @@ public sealed class ForwardingCoordinatorTests
         Assert.NotSame(firstProcess, secondProcess);
         Assert.True(f.Store.Exists);
         var json2 = await File.ReadAllTextAsync(f.Store.ConfigPath);
-        Assert.Contains("wengine_vpn_ticketwebvpn_hnust_edu_cn=" + TestData.NewTicket, json2);
+        Assert.Contains(WebVpnConstants.TicketCookieName(WebVpnConstants.PortalHost) + "=" + TestData.NewTicket, json2);
         Assert.DoesNotContain(TestData.Ticket, json2);
         Assert.Contains("\"listen_port\": 2222", json2);
         Assert.Contains("\"pf-rule-1\"", json2);

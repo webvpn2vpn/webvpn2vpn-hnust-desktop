@@ -16,7 +16,7 @@ public sealed class LogSanitizer
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private static readonly Regex TicketCookieRegex = new(
-        @"(wengine_vpn_ticketwebvpn_hnust_edu_cn\s*[=:]\s*)([^\s;""',}\]]+)",
+        @"(wengine_vpn_ticket[a-z0-9_]*\s*[=:]\s*)([^\s;""',}\]]+)",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     private static readonly Regex CookieHeaderLineRegex = new(
